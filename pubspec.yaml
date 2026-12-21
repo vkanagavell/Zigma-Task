@@ -1,0 +1,38 @@
+name: zigma_app
+description: Zigma employee management (Flutter + PHP REST API + MySQL + JWT)
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # state management (BLoC, same structure as the reference code)
+  bloc: ^8.1.4
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+
+  # network + secure token storage
+  dio: ^5.4.3
+  flutter_secure_storage: ^9.2.2
+  connectivity_plus: ^6.0.3
+  #package_info_plus: ^8.3.1
+
+  # local database (offline support)
+  sqflite: ^2.3.3
+  path: ^1.9.0
+
+  # helpers
+  intl: '>=0.19.0 <1.0.0'
+  uuid: ^4.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: '>=4.0.0'
+
+flutter:
+  uses-material-design: true
