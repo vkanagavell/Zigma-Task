@@ -12,6 +12,7 @@ class AppUrls {
     'BASE_URL',
     defaultValue: 'http://172.31.5.28/zigma/api/',
   );
+  //static const String baseUrl = "https://rolebased.free.nf/zigma/api/";
 
   //static const String baseUrl ='http://172.31.5.28/zigma/api/';
   static const String login = 'login.php';
