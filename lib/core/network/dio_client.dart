@@ -22,11 +22,25 @@ class DioApiClient {
            connectTimeout: const Duration(seconds: 10),
            receiveTimeout: const Duration(seconds: 15),
            sendTimeout: const Duration(seconds: 10),
-           headers: {'Accept': 'application/json'},
+           extra: {
+             'app_name': 'Zigma - RBMC',
+             'debug': true,
+           },
+           headers: { 'Authorization': 'Bearer Token',
+             'Accept': 'application/json',
+             'Content-Type': 'application/json',},
+           preserveHeaderCase: false,
            responseType: ResponseType.json,
            // 401/403/404/409/422 come back as normal responses with a JSON
            // body, so the app can show the server message.
            validateStatus: (status) => status != null && status < 500,
+           receiveDataWhenStatusError: true,
+           followRedirects: true,
+           maxRedirects: 5,
+           persistentConnection: true,
+           requestEncoder: (request, options) {
+             return utf8.encode(request.toString());
+           },
          ),
        ) {
     dio.interceptors.add(
